@@ -5,6 +5,15 @@ import { PinContainer } from "./ui/Pin";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
+interface Project {
+  id: number;
+  title: string;
+  des: string;
+  img: string;
+  iconLists: string[];
+  link: string;
+}
+
 const RecentProjects = () => {
   return (
     <div className="py-20" id="resume">
@@ -21,11 +30,11 @@ const RecentProjects = () => {
 };
 
 // Separate component for the project card
-const ProjectCard = ({ project }: { project: any }) => {
+const ProjectCard = ({ project }: { project: Project }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   const handleClick = () => {
-    window.open(project.link, "_blank");
+    window.open(project.link, "_blank", "noopener,noreferrer");
   };
 
   return (
